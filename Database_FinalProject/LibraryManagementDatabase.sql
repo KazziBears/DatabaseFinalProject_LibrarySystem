@@ -38,12 +38,17 @@ insert into library values (2, 'Davis Centre Library', '200 University Ave W', '
 insert into library values (3, 'Kitchener Public Library', '85 Queen St N', 'Kitchener');
 insert into library values (4, 'Country Hills Library', '1500 Block Line Rd', 'Kitchener');
 insert into library values (5, 'Cambridge Public Library', '435 King St E', 'Cambridge');
-select * from library;
 
 insert into book values (1, 1, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
 insert into book values (2, 2, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
 insert into book values (3, 3, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
-select * from book;
+insert into book values (4, 3, 'Celeste Piano Collection', 'Sheet Music', 'Materia Collective');
+insert into book values (5, 4, 'Celeste Piano Collection', 'Sheet Music', 'Materia Collective');
+insert into book values (6, 5, 'Celeste Piano Collection', 'Sheet Music', 'Materia Collective');
+insert into book values (7, 1, 'Learn Chess with Bobby Fischer', 'Strategy Book', 'Bobby Fischer');
+insert into book values (8, 3, 'Learn Chess with Bobby Fischer', 'Strategy Book', 'Bobby Fischer');
+insert into book values (9, 4, 'Wumbo Coaching', 'Strategy Book', 'Wumbo');
+insert into book values (10, 5, 'Wumbo Coaching', 'Strategy Book', 'Wumbo');
 
 insert into librarymember values (1, "Jane Doe", 5197250354);
 insert into librarymember values (2, "John Doe", 5199236634);
@@ -53,6 +58,17 @@ insert into librarymember values (5, "Mason Carter", 5196269369);
 insert into librarymember values (6, "Steve Sifter", 5197729923);
 insert into librarymember values (7, "Noelle Holliday", 2269225467);
 insert into librarymember values (8, "Lilah Stille", 5193321124);
-select * from librarymember;
 
 insert into borrowing values(1, 1, 4, 20261207, 20261221);
+insert into borrowing values(2, 2, 1, 20261205, 20261219);
+insert into borrowing values(3, 4, 7, 20261203, 20261224);
+insert into borrowing values(4, 5, 8, 20261204, 20261218);
+insert into borrowing values(5, 3, 2, 20261208, 20261222);
+insert into borrowing values(6, 6, 6, 20261206, 20261220);
+insert into borrowing values(7, 10, 1, 20261205, 20261219);
+insert into borrowing values(8, 8, 3, 20261204, 20261218);
+
+select * from library;
+select * from librarymember;
+select * from book;
+select * from borrowing;
