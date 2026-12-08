@@ -10,11 +10,11 @@ create table library (
 
 create table book (
 	bookid int primary key,
-    libid int,
+    libraryid int,
     title varchar(128) not null,
     genre varchar(32) default 'Unknown',
     author varchar(64),
-    foreign key(libid) references library(libraryid)
+    foreign key(libraryid) references library(libraryid)
 );
 
 create table librarymember (
