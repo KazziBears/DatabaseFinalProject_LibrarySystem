@@ -40,4 +40,19 @@ insert into library values (4, 'Country Hills Library', '1500 Block Line Rd', 'K
 insert into library values (5, 'Cambridge Public Library', '435 King St E', 'Cambridge');
 select * from library;
 
-insert into book values (1, 2, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
+insert into book values (1, 1, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
+insert into book values (2, 2, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
+insert into book values (3, 3, 'Brave New World', 'Science Fiction', 'Aldous Huxley');
+select * from book;
+
+insert into librarymember values (1, "Jane Doe", 5197250354);
+insert into librarymember values (2, "John Doe", 5199236634);
+insert into librarymember values (3, "Richard Louse", 2264339884);
+insert into librarymember values (4, "Lauren Truffle", 5192580003);
+insert into librarymember values (5, "Mason Carter", 5196269369);
+insert into librarymember values (6, "Steve Sifter", 5197729923);
+insert into librarymember values (7, "Noelle Holliday", 2269225467);
+insert into librarymember values (8, "Lilah Stille", 5193321124);
+select * from librarymember;
+
+insert into borrowing values(1, 1, 4, 20261207, 20261221);
