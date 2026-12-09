@@ -70,19 +70,27 @@ insert into borrowing values(6, 6, 6, 20261206, 20261220);
 insert into borrowing values(7, 10, 1, 20261205, 20261219);
 insert into borrowing values(8, 8, 3, 20261204, 20261218);
 
+-- 4. Update Operations
 update borrowing set returndate=20261217 where borrowdate=20261203;
 update borrowing set returndate = 20261225 where borrowing.memberid = (
 	select librarymember.memberid 
     from librarymember
     where librarymember.membername = "Lilah Stille");
 
--- 4. Update Operations
-
-
 -- 5. Delete Operations
+-- insert entries to be deleted
+insert into librarymember values (9, "Jonas Booktheft", 2260010002);
+insert into borrowing values(9, 9, 9, 20261121, 20261205);
 
+delete from borrowing where borrowing.memberid = (
+	select librarymember.memberid 
+    from librarymember
+    where librarymember.membername = "Jonas Booktheft");
+    
+delete from librarymember where librarymember.memberid = 9;
 
 -- 6. Data Retrieval
+
 select * from library;
 select * from librarymember;
 select * from book;
