@@ -68,6 +68,12 @@ insert into borrowing values(6, 6, 6, 20261206, 20261220);
 insert into borrowing values(7, 10, 1, 20261205, 20261219);
 insert into borrowing values(8, 8, 3, 20261204, 20261218);
 
+update borrowing set returndate=20261217 where borrowdate=20261203;
+update borrowing set returndate = 20261225 where borrowing.memberid = (
+	select librarymember.memberid 
+    from librarymember
+    where librarymember.membername = "Lilah Stille");
+
 select * from library;
 select * from librarymember;
 select * from book;
