@@ -74,6 +74,12 @@ update borrowing set returndate = 20261225 where borrowing.memberid = (
     from librarymember
     where librarymember.membername = "Lilah Stille");
 
+
+
+-- 5. Delete Operations
+
+
+-- 6. Data Retrieval
 select * from library;
 select * from librarymember;
 select * from book;
