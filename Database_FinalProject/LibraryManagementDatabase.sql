@@ -51,6 +51,7 @@ insert into book values (7, 1, 'Learn Chess with Bobby Fischer', 'Strategy Book'
 insert into book values (8, 3, 'Learn Chess with Bobby Fischer', 'Strategy Book', 'Bobby Fischer');
 insert into book values (9, 4, 'Wumbo Coaching', 'Strategy Book', 'Wumbo');
 insert into book values (10, 5, 'Wumbo Coaching', 'Strategy Book', 'Wumbo');
+insert into book values (11, 4, 'Python for Beginners', 'Educational', 'Python foundation');
 
 insert into librarymember values (1, "Jane Doe", 5197250354);
 insert into librarymember values (2, "John Doe", 5199236634);
@@ -90,7 +91,40 @@ delete from borrowing where borrowing.memberid = (
 delete from librarymember where librarymember.memberid = 9;
 
 -- 6. Data Retrieval
-
+select librarymember.membername
+	from librarymember
+    left join borrowing on librarymember.memberid = borrowing.memberid
+    left join book on borrowing.bookid = book.bookid
+    where book.bookid = 10;
+    
+select book.genre, count(book.genre)
+	from book
+    group by book.genre
+    having count(book.genre) > 2;
+    
+select librarymember.memberid
+	from librarymember
+    where librarymember.memberid = (
+		select borrowing.memberid 
+        from borrowing
+        where borrowing.bookid = (
+			select book.bookid
+            from book
+            where book.bookid = 8
+		)
+	);
+     
+-- intersect of books and borrowed books
+select distinct book.title
+	from book
+    inner join borrowing on book.bookid = borrowing.bookid;
+     
+select librarymember.membername, count(borrowing.borrowid) as BorrowedCount
+	from borrowing
+    left join librarymember on borrowing.memberid = librarymember.memberid
+    group by borrowing.memberid
+    having count(borrowing.borrowid) > 1;
+    
 select * from library;
 select * from librarymember;
 select * from book;
