@@ -1,6 +1,7 @@
 create database LibrarySystem;
 use LibrarySystem;
 
+-- 2. Database Construction
 create table library (
 	libraryid int primary key,
     libraryname varchar(64) unique,
@@ -33,6 +34,7 @@ create table borrowing (
     foreign key(memberid) references librarymember(memberid)
 );
 
+-- 3. Data Insertion
 insert into library values (1, 'Waterloo Public Library', '35 Albert St', 'Waterloo');
 insert into library values (2, 'Davis Centre Library', '200 University Ave W', 'Waterloo');
 insert into library values (3, 'Kitchener Public Library', '85 Queen St N', 'Kitchener');
@@ -74,6 +76,7 @@ update borrowing set returndate = 20261225 where borrowing.memberid = (
     from librarymember
     where librarymember.membername = "Lilah Stille");
 
+-- 4. Update Operations
 
 
 -- 5. Delete Operations
